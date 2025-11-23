@@ -55,7 +55,7 @@ const Index = () => {
             <Button variant="ghost" onClick={() => navigate("/dashboard")}>
               Dashboard
             </Button>
-            <Button>Commencer</Button>
+            <Button onClick={() => navigate("/auth")}>Sign In</Button>
           </div>
         </div>
       </nav>
@@ -78,12 +78,12 @@ const Index = () => {
             Résumés par IA, catégorisation intelligente, et export instantané.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="text-lg" onClick={() => navigate("/dashboard")}>
-              Voir le dashboard
+            <Button size="lg" className="text-lg" onClick={() => navigate("/auth")}>
+              Get Started
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
-            <Button size="lg" variant="outline" className="text-lg">
-              En savoir plus
+            <Button size="lg" variant="outline" className="text-lg" onClick={() => navigate("/dashboard")}>
+              View Dashboard
             </Button>
           </div>
         </div>
@@ -127,12 +127,12 @@ const Index = () => {
             Rejoignez les créateurs, étudiants et équipes qui économisent des heures chaque semaine
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" onClick={() => navigate("/dashboard")}>
-              Essayer maintenant
+            <Button size="lg" onClick={() => navigate("/auth")}>
+              Get Started Now
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
-            <Button size="lg" variant="outline">
-              Contacter l'équipe
+            <Button size="lg" variant="outline" onClick={() => navigate("/dashboard")}>
+              View Demo
             </Button>
           </div>
         </Card>
