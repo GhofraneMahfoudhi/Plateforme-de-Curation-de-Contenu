@@ -14,16 +14,149 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      contents: {
+        Row: {
+          category: Database["public"]["Enums"]["content_category"] | null
+          created_at: string
+          id: string
+          published_at: string | null
+          raw_text: string | null
+          source_name: string | null
+          source_type: Database["public"]["Enums"]["source_type"]
+          summary: string | null
+          tags: string[] | null
+          title: string
+          url: string
+          user_id: string
+        }
+        Insert: {
+          category?: Database["public"]["Enums"]["content_category"] | null
+          created_at?: string
+          id?: string
+          published_at?: string | null
+          raw_text?: string | null
+          source_name?: string | null
+          source_type: Database["public"]["Enums"]["source_type"]
+          summary?: string | null
+          tags?: string[] | null
+          title: string
+          url: string
+          user_id: string
+        }
+        Update: {
+          category?: Database["public"]["Enums"]["content_category"] | null
+          created_at?: string
+          id?: string
+          published_at?: string | null
+          raw_text?: string | null
+          source_name?: string | null
+          source_type?: Database["public"]["Enums"]["source_type"]
+          summary?: string | null
+          tags?: string[] | null
+          title?: string
+          url?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string
+          email: string
+          full_name: string | null
+          id: string
+          notion_token: string | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          full_name?: string | null
+          id: string
+          notion_token?: string | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          full_name?: string | null
+          id?: string
+          notion_token?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      sources: {
+        Row: {
+          created_at: string
+          enabled: boolean
+          id: string
+          name: string
+          type: Database["public"]["Enums"]["source_type"]
+          user_id: string
+          value: string
+        }
+        Insert: {
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          name: string
+          type: Database["public"]["Enums"]["source_type"]
+          user_id: string
+          value: string
+        }
+        Update: {
+          created_at?: string
+          enabled?: boolean
+          id?: string
+          name?: string
+          type?: Database["public"]["Enums"]["source_type"]
+          user_id?: string
+          value?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
+      content_category:
+        | "Tech"
+        | "AI"
+        | "Finance"
+        | "Marketing"
+        | "Business"
+        | "Other"
+      source_type: "rss" | "youtube" | "twitter" | "url"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +283,17 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+      content_category: [
+        "Tech",
+        "AI",
+        "Finance",
+        "Marketing",
+        "Business",
+        "Other",
+      ],
+      source_type: ["rss", "youtube", "twitter", "url"],
+    },
   },
 } as const
