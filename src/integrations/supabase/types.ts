@@ -65,6 +65,7 @@ export type Database = {
           email: string
           full_name: string | null
           id: string
+          n8n_webhook_url: string | null
           notion_token: string | null
           updated_at: string
         }
@@ -73,6 +74,7 @@ export type Database = {
           email: string
           full_name?: string | null
           id: string
+          n8n_webhook_url?: string | null
           notion_token?: string | null
           updated_at?: string
         }
@@ -81,6 +83,7 @@ export type Database = {
           email?: string
           full_name?: string | null
           id?: string
+          n8n_webhook_url?: string | null
           notion_token?: string | null
           updated_at?: string
         }

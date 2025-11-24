@@ -16,6 +16,7 @@ const Settings = () => {
     full_name: "",
     email: "",
     notion_token: "",
+    n8n_webhook_url: "",
   });
 
   useEffect(() => {
@@ -39,6 +40,7 @@ const Settings = () => {
         full_name: data.full_name || "",
         email: data.email || "",
         notion_token: data.notion_token || "",
+        n8n_webhook_url: data.n8n_webhook_url || "",
       });
     } catch (error: any) {
       toast({
@@ -62,6 +64,7 @@ const Settings = () => {
         .update({
           full_name: profile.full_name,
           notion_token: profile.notion_token,
+          n8n_webhook_url: profile.n8n_webhook_url,
         })
         .eq("id", user.id);
 
@@ -120,6 +123,20 @@ const Settings = () => {
                   />
                   <p className="text-sm text-muted-foreground">
                     Used for syncing content to your Notion database
+                  </p>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="n8n_webhook_url">n8n Workflow Webhook URL</Label>
+                  <Input
+                    id="n8n_webhook_url"
+                    type="url"
+                    placeholder="https://your-n8n-instance.com/webhook/..."
+                    value={profile.n8n_webhook_url}
+                    onChange={(e) => setProfile({ ...profile, n8n_webhook_url: e.target.value })}
+                  />
+                  <p className="text-sm text-muted-foreground">
+                    Webhook URL to trigger your n8n content collection workflow
                   </p>
                 </div>
 
