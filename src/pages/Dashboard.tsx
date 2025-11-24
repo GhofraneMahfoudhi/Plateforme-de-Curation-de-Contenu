@@ -92,6 +92,24 @@ const Dashboard = () => {
         return;
       }
 
+      // Fetch user sources to send to n8n
+      const { data: sources, error: sourcesError } = await supabase
+        .from("sources")
+        .select("*")
+        .eq("user_id", user.id)
+        .eq("enabled", true);
+
+      if (sourcesError) throw sourcesError;
+
+      if (!sources || sources.length === 0) {
+        toast({
+          variant: "destructive",
+          title: "No sources configured",
+          description: "Please add and enable sources in the Sources page first.",
+        });
+        return;
+      }
+
       const response = await fetch(profile.n8n_webhook_url, {
         method: "POST",
         headers: {
@@ -102,12 +120,13 @@ const Dashboard = () => {
           user_id: user.id,
           timestamp: new Date().toISOString(),
           action: "start_collection",
+          sources: sources,
         }),
       });
 
       toast({
         title: "Collection started",
-        description: "Your n8n workflow has been triggered successfully.",
+        description: `Triggered workflow with ${sources.length} sources.`,
       });
 
       setTimeout(() => fetchContents(), 5000);
