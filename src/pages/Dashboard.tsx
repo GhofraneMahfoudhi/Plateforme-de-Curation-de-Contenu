@@ -70,12 +70,56 @@ const Dashboard = () => {
 
   const handleStartCollection = async () => {
     setCollecting(true);
-    toast({
-      title: "Collection started",
-      description:
-        "Content collection workflow has been initiated. This feature will be fully implemented with n8n integration.",
-    });
-    setTimeout(() => setCollecting(false), 2000);
+    
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) throw new Error("Not authenticated");
+
+      const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("n8n_webhook_url")
+        .eq("id", user.id)
+        .single();
+
+      if (profileError) throw profileError;
+
+      if (!profile?.n8n_webhook_url) {
+        toast({
+          variant: "destructive",
+          title: "Webhook URL not configured",
+          description: "Please add your n8n webhook URL in Settings first.",
+        });
+        return;
+      }
+
+      const response = await fetch(profile.n8n_webhook_url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        mode: "no-cors",
+        body: JSON.stringify({
+          user_id: user.id,
+          timestamp: new Date().toISOString(),
+          action: "start_collection",
+        }),
+      });
+
+      toast({
+        title: "Collection started",
+        description: "Your n8n workflow has been triggered successfully.",
+      });
+
+      setTimeout(() => fetchContents(), 5000);
+    } catch (error: any) {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: error.message,
+      });
+    } finally {
+      setCollecting(false);
+    }
   };
 
   const handleExport = () => {
